@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Security response call-out report</title>
+<meta name="claude:search" content="Interactive UK security response call-out report form for mobile patrol and alarm response officers. Records alarm activations and customer requests, 24-hour timings, SIA licence details, police URN, findings and signatures, with print to PDF. Similar to an incident or alarm response log sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eceff3;--paper:#fff;--ink:#14213d;--mute:#5a6578;--line:#c9d0db;--acc:#0b3d6b;--warn:#b45309;--ok:#166534;--bad:#b91c1c;--soft:#f3f6fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--paper:#161c26;--ink:#e6ebf3;--mute:#9aa6b8;--line:#2d3748;--acc:#7ab7f0;--warn:#f0a43c;--ok:#5fd08a;--bad:#f27474;--soft:#1c2433;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--paper:#161c26;--ink:#e6ebf3;--mute:#9aa6b8;--line:#2d3748;--acc:#7ab7f0;--warn:#f0a43c;--ok:#5fd08a;--bad:#f27474;--soft:#1c2433;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Source Sans 3","Segoe UI",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.top{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--acc);padding:18px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+h1{font:700 1.5rem/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{color:var(--mute);font-size:.88rem;margin:0}
+.ref{text-align:right;font-variant-numeric:tabular-nums}.ref b{display:block;font-size:1.15rem;color:var(--acc)}
+.ref small{color:var(--mute)}
+fieldset{background:var(--paper);border:1px solid var(--line);margin:14px 0;padding:6px 20px 18px}
+legend{font:700 1.05rem Georgia,serif;padding:0 8px;color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px;margin-top:10px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.84rem;color:var(--mute);font-weight:600}
+input,select,textarea{width:100%;margin-top:3px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:4px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.tl div{background:var(--soft);border:1px solid var(--line);padding:8px;border-radius:4px}
+.tl button{margin-top:5px;width:100%;font-size:.8rem}
+button{font:inherit;font-weight:600;padding:8px 12px;border-radius:4px;border:1px solid var(--acc);background:var(--paper);color:var(--acc);cursor:pointer}
+button.pri{background:var(--acc);color:var(--paper)}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.kpi span{flex:1 1 150px;border-left:4px solid var(--warn);background:var(--soft);padding:6px 10px;font-size:.85rem;color:var(--mute)}
+.kpi b{display:block;font-size:1.25rem;color:var(--ink)}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 16px;margin-top:10px}
+.chk label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:.95rem}
+.chk input{width:auto;margin-top:4px}
+.hide{display:none!important}
+.note{font-size:.8rem;color:var(--mute);margin:10px 0 0}
+canvas{width:100%;height:130px;background:var(--soft);border:1px dashed var(--mute);border-radius:4px;touch-action:none;display:block;margin-top:3px}
+.bar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.msg{font-size:.85rem;color:var(--ok);min-height:1.2em;text-align:center}
+.err{border-color:var(--bad)!important}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.ph figure{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:8px;break-inside:avoid}
+.ph img{width:100%;height:140px;object-fit:cover;border-radius:3px;display:block}
+.ph figcaption{font-size:.75rem;color:var(--mute);margin-top:4px}
+.ph input{font-size:.85rem;padding:6px 8px}
+.ph button{margin-top:6px;width:100%;font-size:.8rem;color:var(--bad);border-color:var(--bad)}
+.addph{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media print{body{background:#fff}.bar,.msg,.noprint,button{display:none!important}fieldset,header.top{border-color:#999;break-inside:avoid}.wrap{padding:0}input,select,textarea{background:#fff;border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><h1>Security response call-out report</h1>
+ <p class="sub">Alarm activation and customer request response. Aligned to BS 7984 (keyholding and response) and BS 7499 (mobile patrol). All times in 24-hour clock, UK local.</p></div>
+ <div class="ref"><small>Report reference</small><b id="ref">–</b><small id="stamp"></small></div>
+</header>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+
+<fieldset><legend>1. Call-out details</legend>
+<div class="g">
+ <label>Date<input type="date" id="date" name="date"></label>
+ <label>Source of call-out<select name="source"><option>Alarm receiving centre (ARC)</option><option>Customer request</option><option>Keyholder request</option><option>Police request</option><option>Control room instruction</option></select></label>
+ <label>Activation type<select name="type" id="type"><option>Intruder alarm</option><option>Panic / hold-up alarm</option><option>Tamper alarm</option><option>Fire alarm</option><option>CCTV / remote-monitored alert</option><option>Technical fault</option><option>Customer request (no alarm)</option></select></label>
+ <label>Zone / device triggered<input name="zone" placeholder="e.g. Zone 4, rear fire door"></label>
+ <label>ARC / control operator<input name="operator"></label>
+ <label>Job or incident no.<input name="job"></label>
+</div></fieldset>
+
+<fieldset><legend>2. Customer and premises</legend>
+<div class="g">
+ <label>Customer / company<input name="cust" required></label>
+ <label>Contract / account no.<input name="acct"></label>
+ <label class="full">Premises address<input name="addr" required></label>
+ <label>Postcode<input name="pc" style="text-transform:uppercase"></label>
+ <label>Premises type<select name="ptype"><option>Commercial</option><option>Industrial</option><option>Retail</option><option>Residential</option><option>Public sector</option><option>Other</option></select></label>
+ <label>Alarm panel / system<input name="panel" placeholder="Make / model if known"></label>
+</div></fieldset>
+
+<fieldset><legend>3. Timings (24-hour)</legend>
+<div class="tl" id="times"></div>
+<div class="kpi"><span>Response time<b id="k1">–</b></span><span>Time on site<b id="k2">–</b></span><span>Total job time<b id="k3">–</b></span></div>
+<p class="note">Tap “Now” to stamp the current time. Times can be edited by hand if recorded later; explain any late entry in the notes.</p>
+</fieldset>
+
+<fieldset><legend>4. Response officer</legend>
+<div class="g">
+ <label>Officer name<input name="off" required></label>
+ <label>SIA licence number (16 digits)<input name="sia" id="sia" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" required></label>
+ <label>SIA licence type<select name="sialic"><option>Security Guard</option><option>Public Space Surveillance (CCTV)</option><option>Key Holding</option><option>Close Protection</option></select></label>
+ <label>Licence expiry<input type="date" name="siaexp"></label>
+ <label>Employer / company<input name="co"></label>
+ <label>Vehicle registration<input name="veh" style="text-transform:uppercase"></label>
+ <label>Second officer (if attended)<input name="off2"></label>
+ <label>Second officer SIA no.<input name="sia2" inputmode="numeric" maxlength="19"></label>
+</div>
+<p class="note">Licence must be visible and on the officer’s person while working. Check validity on the SIA public register.</p></fieldset>
+
+<fieldset><legend>5. Condition of premises on arrival</legend>
+<div class="g">
+ <label>Premises status<select name="status" id="status"><option>Secure, no sign of entry</option><option>Insecure, door or window open</option><option>Evidence of forced entry</option><option>Persons on site</option><option>Fire or smoke present</option><option>Customer or staff present</option></select></label>
+ <label>Alarm status on arrival<select name="alarmst"><option>Sounding</option><option>Silenced / reset</option><option>Not sounding</option><option>Unable to determine</option></select></label>
+ <label>Point of entry / location of concern<input name="entry"></label>
+ <label>Lighting and weather<input name="env" placeholder="e.g. dark, dry, street lighting on"></label>
+</div>
+<div id="forced" class="hide note" style="color:var(--bad);font-weight:600">Possible crime scene: do not disturb the area, record what you saw, and preserve evidence for police.</div>
+</fieldset>
+
+<fieldset><legend>6. Actions taken</legend>
+<div class="chk" id="acts"></div>
+<div class="g" id="polebox" style="display:none">
+ <label>Police force / control room<input name="force"></label>
+ <label>Police URN / incident number<input name="urn"></label>
+ <label>Time police informed<input type="time" name="ptime"></label>
+ <label>Police attended?<select name="pattend"><option>Not yet</option><option>Yes, officers attended</option><option>No attendance</option><option>Advised not to attend</option></select></label>
+</div>
+<div class="g"><label>Keyholder(s) contacted<input name="kh" placeholder="Name, number, time"></label>
+<label>Premises left<select name="left"><option>Secured and alarm set</option><option>Secured, alarm not set</option><option>Secured by keyholder</option><option>Left insecure (handed over)</option><option>Remained on site pending contractor</option></select></label></div>
+</fieldset>
+
+<fieldset><legend>7. Findings and notes</legend>
+<div class="g">
+ <label class="full">Description of findings (factual, in order of events)<textarea name="find" id="find" required></textarea></label>
+ <label>Probable cause<select name="cause"><option>Genuine intrusion / attempt</option><option>Staff / user error</option><option>Equipment fault</option><option>Environmental (animal, weather, insect)</option><option>Malicious / false call</option><option>Unknown</option></select></label>
+ <label>Outcome<select name="outcome"><option>False alarm, no further action</option><option>Genuine incident, police involved</option><option>Handed to keyholder</option><option>Engineer required</option><option>Customer request completed</option></select></label>
+ <label class="full">Recommended follow-up<textarea name="follow" style="min-height:60px"></textarea></label>
+</div>
+<p class="note">Record facts only. Write times and descriptions as seen, with no assumptions.</p></fieldset>
+
+<fieldset><legend>8. Photographs and evidence</legend>
+<div class="addph noprint"><button type="button" class="pri" id="cam">Take photo</button><button type="button" id="gal">Choose from gallery</button></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" class="hide">
+<input type="file" id="fgal" accept="image/*" multiple class="hide">
+<div class="ph" id="phs"></div>
+<p class="note" id="phnote">No photos attached. Add a caption to each one saying what it shows and where. Photos are resized to keep the report light, and the time each was added is recorded.</p>
+<p class="note noprint">Photos are not saved in the device draft. Print or save the report as a PDF before closing this page.</p>
+</fieldset>
+
+<fieldset><legend>9. Sign-off</legend>
+<div class="g">
+ <div><label>Officer signature</label><canvas id="s1"></canvas><button type="button" class="noprint" data-clr="s1">Clear</button></div>
+ <div><label>Customer / keyholder signature (if present)</label><canvas id="s2"></canvas><button type="button" class="noprint" data-clr="s2">Clear</button></div>
+ <label>Customer / keyholder name<input name="signame"></label>
+ <label>Supervisor reviewed by<input name="sup"></label>
+</div>
+<p class="note">Data protection: this report contains personal data and is processed under UK GDPR and the Data Protection Act 2018. Retain for the period set in your contract and company policy, and store securely.</p>
+</fieldset>
+</form>
+<div class="msg" id="msg" role="status"></div>
+</div>
+<div class="bar noprint">
+ <button class="pri" id="print" type="button">Print or save as PDF</button>
+ <button id="copy" type="button">Copy summary</button>
+ <button id="reset" type="button">New report</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),f=$('#f'),KEY='sec-callout-draft';
+const T=[['recv','Call received'],['disp','Dispatched'],['arr','Arrived on site'],['dep','Departed site'],['clr','Back available']];
+$('#times').innerHTML=T.map(([k,l])=>`<div><label>${l}<input type="time" name="t_${k}" data-t></label><button type="button" data-now="${k}">Now</button></div>`).join('');
+const A=['Safety check of own and others’ welfare','External perimeter inspected','Internal search carried out','Premises entered with keys / code','Alarm reset or silenced','Alarm system set after attendance','CCTV / bodycam footage reviewed','Photographs taken','Police called (999 / 101)','Fire and rescue service called','Keyholder contacted','Customer contacted','Engineer or contractor requested','Premises temporarily made secure','Hazards reported to customer','Control room updated on arrival and departure'];
+$('#acts').innerHTML=A.map((a,i)=>`<label><input type="checkbox" name="act_${i}" value="${a}">${a}</label>`).join('');
+const m=t=>{if(!t)return null;const[a,b]=t.split(':');return +a*60+ +b},fm=n=>n==null||n<0?'–':(n>=60?Math.floor(n/60)+' h ':'')+n%60+' min';
+const pad=n=>String(n).padStart(2,'0'),hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+function calc(){const v=k=>m(f['t_'+k].value);const r=v('recv'),a=v('arr'),d=v('dep'),c=v('clr');
+ const df=(x,y)=>x==null||y==null?null:(y-x+1440)%1440;
+ $('#k1').textContent=fm(df(r,a));$('#k2').textContent=fm(df(a,d));$('#k3').textContent=fm(df(r,c??d))}
+function ref(){if(!f.date.value)f.date.value=new Date().toISOString().slice(0,10);const d=f.date.value.replace(/-/g,'').slice(2);const n=new Date();
+ $('#ref').textContent='SR-'+d+'-'+pad(n.getHours())+pad(n.getMinutes());$('#stamp').textContent='Started '+hhmm(n)}
+function vis(){const act=[...f.querySelectorAll('[name^=act_]')];const pol=act[8].checked;$('#polebox').style.display=pol?'grid':'none';
+ $('#forced').classList.toggle('hide',!['Evidence of forced entry','Persons on site'].includes(f.status.value))}
+const grp=e=>{let v=e.value.replace(/\D/g,'').slice(0,16);e.value=v.replace(/(.{4})(?=.)/g,'$1 ')};
+['sia','sia2'].forEach(n=>f[n].addEventListener('input',e=>grp(e.target)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-now]');if(b){f['t_'+b.dataset.now].value=hhmm(new Date());calc();save()}
+ const c=e.target.closest('[data-clr]');if(c){const cv=$('#'+c.dataset.clr);cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.dataset.d='';save()}});
+f.addEventListener('input',()=>{calc();vis();save()});f.addEventListener('change',()=>{calc();vis();save()});
+/* signatures */
+function pad2(cv){const x=cv.getContext('2d');let on=false;
+ const fit=()=>{const r=cv.getBoundingClientRect();const img=cv.dataset.d;cv.width=r.width*2;cv.height=r.height*2;x.scale(2,2);x.lineWidth=2;x.lineCap='round';x.strokeStyle=getComputedStyle(document.body).color;
+  if(img){const i=new Image();i.onload=()=>x.drawImage(i,0,0,r.width,r.height);i.src=img}};
+ const p=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};
+ cv.onpointermove=e=>{if(on){x.lineTo(...p(e));x.stroke()}};
+ cv.onpointerup=()=>{on=false;cv.dataset.d=cv.toDataURL();save()};fit();cv._fit=fit}
+document.querySelectorAll('canvas').forEach(pad2);
+/* photos */
+const photos=[];
+function renderPh(){const box=$('#phs');box.innerHTML='';photos.forEach((p,i)=>{const fg=document.createElement('figure');
+ const im=document.createElement('img');im.src=p.src;im.alt=p.cap||'Photo '+(i+1);
+ const ci=document.createElement('input');ci.placeholder='Caption (what and where)';ci.value=p.cap;ci.oninput=()=>{p.cap=ci.value};
+ const fc=document.createElement('figcaption');fc.textContent='Photo '+(i+1)+', added '+p.time;
+ const rb=document.createElement('button');rb.type='button';rb.textContent='Remove';rb.onclick=()=>{photos.splice(i,1);renderPh()};
+ fg.append(im,ci,fc,rb);box.append(fg)});
+ $('#phnote').classList.toggle('hide',photos.length>0)}
+function addPhoto(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{
+ const s=Math.min(1,1280/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);
+ c.getContext('2d').drawImage(i,0,0,c.width,c.height);photos.push({src:c.toDataURL('image/jpeg',.8),cap:'',time:hhmm(new Date())+' on '+new Date().toLocaleDateString('en-GB')});res()};i.onerror=res;i.src=r.result};r.onerror=res;r.readAsDataURL(file)})}
+async function pick(e){const fs=[...e.target.files];for(const x of fs)await addPhoto(x);e.target.value='';renderPh();$('#msg').textContent=fs.length+(fs.length===1?' photo added.':' photos added.')}
+$('#cam').onclick=()=>$('#fcam').click();$('#gal').onclick=()=>$('#fgal').click();$('#fcam').onchange=pick;$('#fgal').onchange=pick;
+/* draft storage */
+function save(){try{const o={};new FormData(f).forEach((v,k)=>o[k]=v);f.querySelectorAll('[name^=act_]').forEach(c=>{if(!c.checked)delete o[c.name]});
+ o._ref=$('#ref').textContent;o._s1=$('#s1').dataset.d||'';o._s2=$('#s2').dataset.d||'';localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return false;
+ [...f.elements].forEach(el=>{if(!el.name)return;if(el.type==='checkbox')el.checked=el.name in o;else if(o[el.name]!=null)el.value=o[el.name]});
+ $('#ref').textContent=o._ref||'–';$('#s1').dataset.d=o._s1;$('#s2').dataset.d=o._s2;document.querySelectorAll('canvas').forEach(c=>c._fit());
+ $('#msg').textContent='Draft restored from this device.';return true}catch(e){return false}}
+function summary(){const g=n=>f[n].value||'–';const acts=[...f.querySelectorAll('[name^=act_]:checked')].map(c=>'- '+c.value).join('\n')||'- None recorded';
+ return `SECURITY RESPONSE CALL-OUT REPORT\nRef: ${$('#ref').textContent}   Date: ${g('date')}\nSource: ${g('source')} | Type: ${g('type')} | Zone: ${g('zone')}\nCustomer: ${g('cust')} (${g('acct')})\nPremises: ${g('addr')} ${g('pc')}\n\nTIMINGS: Received ${g('t_recv')} | Dispatched ${g('t_disp')} | Arrived ${g('t_arr')} | Departed ${g('t_dep')} | Clear ${g('t_clr')}\nResponse time: ${$('#k1').textContent}; time on site: ${$('#k2').textContent}\n\nOFFICER: ${g('off')} | SIA ${g('sia')} (${g('sialic')}, exp ${g('siaexp')}) | Vehicle ${g('veh')}\n\nON ARRIVAL: ${g('status')}; alarm ${g('alarmst')}; entry: ${g('entry')}\nACTIONS:\n${acts}\nPolice: ${g('force')} URN ${g('urn')} (${g('pattend')})\nKeyholder: ${g('kh')}\nPremises left: ${g('left')}\n\nPHOTOS ATTACHED: ${photos.length}\n\nFINDINGS: ${g('find')}\nCause: ${g('cause')} | Outcome: ${g('outcome')}\nFollow-up: ${g('follow')}`}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('#msg').textContent='Summary copied.'}catch(e){$('#msg').textContent='Copy was blocked. Use Print or save as PDF instead.'}};
+$('#print').onclick=()=>{const miss=['cust','addr','off','sia','find'].filter(n=>!f[n].value.trim());
+ [...f.elements].forEach(e=>e.classList.remove('err'));miss.forEach(n=>f[n].classList.add('err'));
+ if(miss.length){$('#msg').style.color='var(--bad)';$('#msg').textContent='Complete the highlighted fields before printing.';f[miss[0]].focus();return}
+ $('#msg').style.color='';$('#msg').textContent='Use your browser’s Export or Print menu and choose Save as PDF.';try{window.print()}catch(e){}};
+$('#reset').onclick=()=>{if($('#reset').dataset.c!=='1'){$('#reset').dataset.c='1';$('#reset').textContent='Tap again to clear all';setTimeout(()=>{$('#reset').dataset.c='';$('#reset').textContent='New report'},3000);return}
+ try{localStorage.removeItem(KEY)}catch(e){}f.reset();document.querySelectorAll('canvas').forEach(c=>{c.dataset.d='';c._fit()});$('#date').value='';photos.length=0;renderPh();$('#reset').dataset.c='';$('#reset').textContent='New report';ref();calc();vis();$('#msg').textContent='New report started.'};
+ref();load();calc();vis();
+</script>
+</body>
+</html>
